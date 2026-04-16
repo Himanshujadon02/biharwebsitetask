@@ -1,0 +1,1595 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, shrink-to-fit=no" />
+  <title>RTSC - Rajasthan Technical Service Commission | Official Portal</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Segoe UI', 'Poppins', Roboto, Arial, sans-serif;
+      background: #f0f2f8;
+      font-size: 16px;
+      overflow-x: hidden;
+    }
+
+    .sticky-wrapper {
+      position: sticky;
+      top: 0;
+      z-index: 1050;
+      background: #fff;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+    }
+
+    .main-content-wrapper {
+      overflow: visible;
+    }
+
+    .top-utility-bar {
+      background: #002060;
+      color: #cdd8f0;
+      font-size: 12px;
+      padding: 5px 0;
+      border-bottom: 2px solid #e67e22;
+    }
+
+    .top-utility-bar a {
+      color: #adc4f5;
+      text-decoration: none;
+      margin: 0 8px;
+      font-size: 12px;
+    }
+
+    .top-utility-bar a:hover {
+      color: #fff;
+    }
+
+    .font-size-ctrl button {
+      background: #003580;
+      border: 1px solid #adc4f5;
+      color: #fff;
+      padding: 2px 8px;
+      cursor: pointer;
+      font-size: 11px;
+      border-radius: 3px;
+    }
+
+    .theme-btns span {
+      cursor: pointer;
+      margin: 0 4px;
+      font-size: 13px;
+    }
+
+    @media (max-width: 991px) {
+      .top-utility-bar {
+        display: none;
+      }
+    }
+
+
+    .site-header {
+      background: linear-gradient(135deg, #003580 0%, #002060 70%, #001540 100%);
+      padding: 12px 0;
+      border-bottom: 4px solid #e67e22;
+      position: relative;
+    }
+
+    .site-header::after {
+      content: '';
+      position: absolute;
+      bottom: -8px;
+      left: 0;
+      right: 0;
+      height: 4px;
+      background: #ffd700;
+    }
+
+    .header-title-center {
+      text-align: center;
+      color: #fff;
+    }
+
+    .header-title-center .org-name-hi {
+      font-size: 22px;
+      font-weight: 800;
+      color: #ffd700;
+      text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.5);
+    }
+
+    .header-title-center .org-name-en {
+      font-size: 18px;
+      font-weight: 600;
+      margin: 4px 0;
+    }
+
+    .header-title-center .org-address {
+      font-size: 12px;
+      color: #adc4f5;
+    }
+
+    .header-title-center .org-tagline {
+      font-size: 11px;
+      color: #ffd700;
+      letter-spacing: 1px;
+    }
+
+    .sticky-nav {
+      background: linear-gradient(90deg, #003580, #005bbb);
+      border-bottom: 3px solid #e67e22;
+    }
+
+    .main-navbar {
+      background: linear-gradient(90deg, #003580, #005bbb);
+    }
+
+    .main-navbar .navbar-nav .nav-link {
+      color: #fff !important;
+      font-size: 14px;
+      font-weight: 600;
+      padding: 12px 16px !important;
+      transition: 0.2s;
+      white-space: nowrap;
+    }
+
+    .main-navbar .navbar-nav .nav-link:hover {
+      background: #e67e22;
+      color: #fff !important;
+    }
+
+    .main-navbar .navbar-nav .nav-item.active .nav-link {
+      background: #e67e22;
+    }
+
+    .main-navbar .navbar-toggler {
+      border-color: #fff;
+    }
+
+    .main-navbar .navbar-toggler-icon {
+      filter: invert(1);
+    }
+
+    .header-logo {
+      height: 85px;
+      object-fit: contain;
+    }
+
+    .header-logo.small {
+      height: 75px;
+    }
+
+    @media (max-width: 768px) {
+      .header-logo {
+        height: 40px;
+      }
+    }
+
+    .mobile-menu-toggle {
+      display: none;
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      z-index: 1060;
+      background: #003580;
+      color: #fff;
+      border: none;
+      border-radius: 50px;
+      padding: 12px 18px;
+      font-size: 1.2rem;
+      cursor: pointer;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+      transition: all 0.3s;
+    }
+
+    .mobile-menu-toggle:hover {
+      background: #e67e22;
+      transform: scale(1.05);
+    }
+
+
+    .sidebar-overlay {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.5);
+      z-index: 1060;
+    }
+
+    .sidebar-overlay.active {
+      display: block;
+    }
+
+
+    .offcanvas-menu {
+      position: fixed;
+      top: 0;
+      left: -300px;
+      width: 280px;
+      height: 100%;
+      background: #fff;
+      z-index: 1070;
+      overflow-y: auto;
+      transition: left 0.3s ease;
+      box-shadow: 2px 0 10px rgba(0, 0, 0, 0.2);
+    }
+
+    .offcanvas-menu.open {
+      left: 0;
+    }
+
+    .offcanvas-header {
+      background: linear-gradient(90deg, #003580, #005bbb);
+      color: #fff;
+      padding: 15px;
+      font-size: 18px;
+      font-weight: 700;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .offcanvas-header .close-btn {
+      background: none;
+      border: none;
+      color: #fff;
+      font-size: 24px;
+      cursor: pointer;
+    }
+
+    .offcanvas-nav {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+
+    .offcanvas-nav li {
+      border-bottom: 1px solid #e9ecef;
+    }
+
+    .offcanvas-nav li a {
+      display: block;
+      padding: 12px 20px;
+      color: #2c3e50;
+      text-decoration: none;
+      font-size: 16px;
+      font-weight: 500;
+      transition: all 0.2s;
+    }
+
+    .offcanvas-nav li a:hover {
+      background: #eef2fa;
+      color: #003580;
+      padding-left: 25px;
+    }
+
+    .offcanvas-nav li.active a {
+      background: #eef2fa;
+      color: #003580;
+      font-weight: 700;
+      border-left: 3px solid #e67e22;
+    }
+
+
+
+    .bpsc-card {
+      background: #fff;
+      border-radius: 10px;
+      padding: 15px;
+      box-shadow: 0 3px 12px rgba(0, 0, 0, 0.1);
+      height: 100%;
+    }
+
+    .bpsc-header {
+      background: linear-gradient(90deg, #007bff, #0096ff);
+      color: white;
+      padding: 10px 12px;
+      font-weight: 600;
+      border-radius: 6px;
+      display: flex;
+      align-items: center;
+      margin-bottom: 10px;
+    }
+
+    .chairman-card {
+      background: linear-gradient(135deg, #dfe6ec, #cfd9e6);
+    }
+
+    .chairman-img {
+      width: 140px;
+      height: 140px;
+      border-radius: 50%;
+      object-fit: cover;
+    }
+
+    .designation {
+      color: #007bff;
+      font-weight: 600;
+    }
+
+    .contact-item {
+      gap: 10px;
+      display: flex;
+    }
+
+    .contact-img {
+      width: 60px;
+      height: 60px;
+      border-radius: 50%;
+      object-fit: cover;
+    }
+
+    .view-all {
+      font-size: 12px;
+      text-decoration: none;
+      color: #007bff;
+    }
+
+    .desktop-sidebar {
+      background: #fff;
+      border: 1px solid #d0d8e8;
+      border-radius: 4px;
+      margin-bottom: 20px;
+      overflow: hidden;
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.05);
+    }
+
+    .desktop-sidebar .sidebar-nav-header {
+      background: linear-gradient(90deg, #003580, #005bbb);
+      color: #fff;
+      font-size: 18px;
+      font-weight: 700;
+      padding: 10px 14px;
+      border-left: 4px solid #e67e22;
+    }
+
+    .desktop-sidebar .sidebar-nav {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+
+    .desktop-sidebar .sidebar-nav li {
+      border-bottom: 1px solid #e9ecef;
+    }
+
+    .desktop-sidebar .sidebar-nav li a {
+      display: block;
+      padding: 10px 15px 10px 30px;
+      color: #2c3e50;
+      text-decoration: none;
+      font-size: 16px;
+      font-weight: 500;
+      position: relative;
+      transition: all 0.2s;
+    }
+
+    .desktop-sidebar .sidebar-nav li a::before {
+      content: '►';
+      font-size: 8px;
+      color: #e67e22;
+      position: absolute;
+      left: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+    }
+
+    .desktop-sidebar .sidebar-nav li a:hover {
+      background: #eef2fa;
+      color: #003580;
+      padding-left: 35px;
+    }
+
+    .desktop-sidebar .sidebar-nav li.active a {
+      background: #eef2fa;
+      color: #003580;
+      font-weight: 700;
+      border-right: 3px solid #e67e22;
+    }
+
+    .sidebar-box {
+      background: #fff;
+      border: 1px solid #d0d8e8;
+      border-radius: 4px;
+      margin-bottom: 20px;
+      overflow: hidden;
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.05);
+      height: auto;
+      min-height: 400px;
+    }
+
+    .sidebar-box-title {
+      background: linear-gradient(90deg, #003580, #005bbb);
+      color: #fff;
+      font-size: 16px;
+      font-weight: 700;
+      padding: 10px 14px;
+      border-left: 4px solid #e67e22;
+    }
+
+    .sidebar-box-body {
+      padding: 0;
+    }
+
+    .sidebar-box-body ul {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+
+    .sidebar-box-body ul li {
+      border-bottom: 1px dashed #e9ecef;
+    }
+
+    .sidebar-box-body ul li a {
+      display: block;
+      padding: 9px 12px 9px 28px;
+      color: #2c3e50;
+      text-decoration: none;
+      font-size: 16px;
+      position: relative;
+      transition: all 0.2s;
+    }
+
+    .sidebar-box-body ul li a::before {
+      content: '►';
+      font-size: 8px;
+      color: #e67e22;
+      position: absolute;
+      left: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+    }
+
+    .sidebar-box-body ul li a:hover {
+      background: #eef2fa;
+      color: #003580;
+      padding-left: 32px;
+    }
+
+    .quick-links-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1px;
+      background: #d0d8e8;
+    }
+
+    .quick-link-item {
+      background: #fff;
+      text-align: center;
+      padding: 12px 6px;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+
+    .quick-link-item:hover {
+      background: #eef2fa;
+    }
+
+    .quick-link-item i {
+      font-size: 24px;
+      color: #003580;
+      display: block;
+      margin-bottom: 6px;
+    }
+
+    .quick-link-item span {
+      font-size: 11px;
+      font-weight: 500;
+      color: #2c3e50;
+    }
+
+    .notice-scroll-box {
+      overflow: hidden;
+      position: relative;
+      max-height: 400px;
+    }
+
+    .notice-scroll-inner {
+      animation: scrollNotice 22s linear infinite;
+    }
+
+    .notice-scroll-inner:hover {
+      animation-play-state: paused;
+    }
+
+    @keyframes scrollNotice {
+      0% {
+        transform: translateY(0);
+      }
+
+      100% {
+        transform: translateY(-50%);
+      }
+    }
+
+    .badge-live,
+    .badge-new {
+      background: #c0392b;
+      color: #fff;
+      font-size: 9px;
+      padding: 2px 6px;
+      border-radius: 3px;
+      margin-left: 6px;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    .badge-new {
+      background: #27ae60;
+    }
+
+    .blink {
+      animation: blink 1s infinite;
+    }
+
+    @keyframes blink {
+
+      0%,
+      100% {
+        opacity: 1;
+      }
+
+      50% {
+        opacity: 0.5;
+      }
+    }
+
+    .ticker-bar {
+      background: #fef9e7;
+      border-top: 1px solid #f0d060;
+      border-bottom: 1px solid #f0d060;
+      padding: 5px 0;
+      display: flex;
+      align-items: center;
+      margin-bottom: 10px;
+      flex-wrap: wrap;
+    }
+
+    .ticker-label {
+      background: #c0392b;
+      color: #fff;
+      font-size: 16px;
+      font-weight: 700;
+      padding: 3px 16px;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .ticker-bar marquee {
+      font-size: 14px;
+      color: #2c3e50;
+      flex: 1;
+    }
+
+    .ticker-bar marquee a {
+      color: #003580;
+      text-decoration: none;
+      margin: 0 18px;
+    }
+
+    .stats-bar {
+      background: linear-gradient(90deg, #002060, #003580);
+      padding: 16px 0;
+      margin: 12px 0;
+      border-radius: 8px;
+    }
+
+    .stat-item {
+      text-align: center;
+      color: #fff;
+      border-right: 1px solid rgba(255, 255, 255, 0.2);
+    }
+
+    .stat-item:last-child {
+      border-right: none;
+    }
+
+    .stat-num {
+      font-size: 28px;
+      font-weight: 800;
+      color: #ffd700;
+      line-height: 1;
+    }
+
+    .stat-label {
+      font-size: 11px;
+      color: #adc4f5;
+      margin-top: 5px;
+    }
+
+    .info-card {
+      background: #fff;
+      border: 1px solid #d0d8e8;
+      border-radius: 8px;
+      padding: 20px 15px;
+      margin-bottom: 20px;
+      transition: transform 0.2s, box-shadow 0.2s;
+      height: 100%;
+      text-align: center;
+    }
+
+    .info-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+    }
+
+    .info-card i {
+      font-size: 40px;
+      color: #e67e22;
+      margin-bottom: 15px;
+    }
+
+    .info-card h5 {
+      font-size: 16px;
+      font-weight: 700;
+      color: #003580;
+      margin-bottom: 10px;
+    }
+
+    .info-card p {
+      font-size: 12px;
+      color: #555;
+      margin-bottom: 15px;
+    }
+
+    .info-card .btn-sm-custom {
+      background: #003580;
+      color: #fff;
+      padding: 5px 15px;
+      border-radius: 20px;
+      text-decoration: none;
+      font-size: 11px;
+      font-weight: 600;
+      transition: 0.2s;
+      display: inline-block;
+    }
+
+    .info-card .btn-sm-custom:hover {
+      background: #e67e22;
+      color: #fff;
+    }
+
+    .section-card {
+      background: #fff;
+      border: 1px solid #d0d8e8;
+      border-radius: 6px;
+      margin-bottom: 20px;
+      overflow: hidden;
+    }
+
+    .section-card-header {
+      background: linear-gradient(90deg, #003580, #005bbb);
+      color: #fff;
+      padding: 10px 16px;
+      font-size: 18px;
+      font-weight: 700;
+      border-left: 4px solid #e67e22;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .section-card-header a {
+      color: #ffd700;
+      font-size: 11px;
+      text-decoration: none;
+    }
+
+    .whatsnew-header {
+      background: linear-gradient(90deg, #003580, #005bbb);
+      color: #fff;
+      padding: 10px 16px;
+      font-size: 16px;
+      font-weight: 700;
+      border-left: 4px solid #e67e22;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .whatsnew-header a {
+      color: #ffd700;
+      font-size: 11px;
+      text-decoration: none;
+    }
+
+    .table-gov {
+      font-size: 14px;
+    }
+
+    .table-gov thead th {
+      background: #003580;
+      color: #fff;
+      font-weight: 600;
+      padding: 8px 12px;
+      border-color: #005bbb;
+    }
+
+    .status-active {
+      background: #d5f5e3;
+      color: #1a7a40;
+      padding: 3px 10px;
+      border-radius: 20px;
+      font-weight: 600;
+      font-size: 11px;
+      display: inline-block;
+    }
+
+    .status-upcoming {
+      background: #fef9e7;
+      color: #d35400;
+      padding: 3px 10px;
+      border-radius: 20px;
+      font-weight: 600;
+      font-size: 11px;
+      display: inline-block;
+    }
+
+    .slide-placeholder {
+      height: 400px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      color: #fff;
+    }
+
+    .slide-1 {
+      background: linear-gradient(135deg, #003580, #1a6fd4);
+    }
+
+    .slide-2 {
+      background: linear-gradient(135deg, #1a6fd4, #003580);
+    }
+
+    .slide-3 {
+      background: linear-gradient(135deg, #002060, #005bbb);
+    }
+
+    .slide-placeholder i {
+      font-size: 60px;
+      opacity: 0.5;
+      margin-bottom: 12px;
+    }
+
+    .carousel-caption-custom {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: rgba(0, 53, 128, 0.85);
+      padding: 10px;
+      text-align: center;
+      color: white;
+    }
+
+    .carousel-caption-custom h5 {
+      font-size: 14px;
+      margin: 0;
+    }
+
+    .useful-links-card {
+      background: #f5f6f8;
+      border-radius: 10px;
+      padding: 20px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+      height: 100%;
+    }
+
+    .links-wrapper {
+      display: flex;
+      justify-content: space-between;
+      /* flex-wrap: wrap; */
+      gap: 20px;
+    }
+
+    .link-item {
+      text-align: center;
+      flex: 1 1 100px;
+    }
+
+    .link-item img {
+      height: 75px;
+      object-fit: contain;
+      margin-bottom: 8px;
+    }
+
+    .link-item p {
+      font-size: 11px;
+      font-weight: 500;
+    }
+
+    .pre-footer {
+      background: #002060;
+      color: #adc4f5;
+      padding: 30px 0 20px;
+      border-top: 3px solid #e67e22;
+      margin-top: 20px;
+    }
+
+    .pre-footer h6 {
+      color: #ffd700;
+      font-size: 13px;
+      font-weight: 700;
+      margin-bottom: 12px;
+      border-bottom: 1px solid #1a4a90;
+      padding-bottom: 5px;
+    }
+
+    .pre-footer ul {
+      list-style: none;
+      padding: 0;
+    }
+
+    .pre-footer ul li a {
+      color: #adc4f5;
+      text-decoration: none;
+      font-size: 12px;
+    }
+
+    .site-footer {
+      background: #001540;
+      color: #adc4f5;
+      padding: 12px 0;
+      font-size: 11px;
+      text-align: center;
+    }
+
+
+    @media (max-width: 1200px) {
+      .slide-placeholder {
+        height: 400px;
+      }
+    }
+
+    @media (max-width: 992px) {
+      .slide-placeholder {
+        height: 300px;
+      }
+
+      .stat-num {
+        font-size: 22px;
+      }
+
+      .header-title-center .org-name-hi {
+        font-size: 18px;
+      }
+
+      .header-title-center .org-name-en {
+        font-size: 15px;
+      }
+
+      .chairman-img {
+        width: 100px;
+        height: 100px;
+      }
+
+      .hideonmobile {
+        display: none !important;
+      }
+    }
+
+    @media (max-width: 767px) {
+      .header-title-center .org-name-hi {
+        font-size: 16px;
+      }
+
+      .header-title-center .org-name-en {
+        font-size: 13px;
+      }
+
+      .stat-item {
+        border-right: none;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+        padding: 8px 0;
+      }
+
+      .slide-placeholder {
+        height: 220px;
+      }
+
+      .slide-placeholder i {
+        font-size: 40px;
+      }
+
+      .ticker-label {
+        font-size: 12px;
+        padding: 2px 10px;
+      }
+
+      .ticker-bar marquee {
+        font-size: 11px;
+      }
+
+      .contact-item {
+        flex-direction: column;
+        text-align: center;
+      }
+
+      .contact-img {
+        margin: 0 auto;
+      }
+
+      .links-wrapper {
+        justify-content: center;
+        flex-wrap: wrap;
+      }
+
+
+
+    }
+
+    @media (max-width: 576px) {
+      .header-title-center .org-name-hi {
+        font-size: 14px;
+      }
+
+      .header-title-center .org-name-en {
+        font-size: 11px;
+      }
+
+      .slide-placeholder {
+        height: 180px;
+      }
+
+      .carousel-caption-custom h5 {
+        font-size: 10px;
+      }
+
+      .info-card {
+        padding: 15px 10px;
+      }
+
+      .info-card i {
+        font-size: 30px;
+      }
+
+      .chairman-img {
+        width: 80px;
+        height: 80px;
+      }
+
+      .quick-link-item i {
+        font-size: 18px;
+      }
+
+      .quick-link-item span {
+        font-size: 9px;
+      }
+    }
+
+    @media (max-width: 991px) {
+      .mobile-menu-toggle {
+        display: block;
+      }
+
+      .desktop-sidebar {
+        display: none;
+      }
+
+      .main-content-area {
+        width: 100%;
+      }
+    }
+
+    @media (min-width: 992px) {
+      .desktop-sidebar {
+        position: sticky;
+        top: 180px;
+        height: fit-content;
+      }
+
+      .offcanvas-menu {
+        display: none;
+      }
+    }
+
+    #scrollTopBtn {
+      position: fixed;
+      bottom: 80px;
+      right: 20px;
+      z-index: 1050;
+      background: #003580;
+      color: #fff;
+      border: none;
+      border-radius: 50%;
+      width: 45px;
+      height: 45px;
+      font-size: 18px;
+      display: none;
+      cursor: pointer;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+      transition: 0.3s;
+    }
+
+    #scrollTopBtn:hover {
+      background: #e67e22;
+      transform: scale(1.1);
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="sticky-wrapper">
+    <div class="top-utility-bar">
+      <div class="container-fluid px-3">
+        <div class="d-flex justify-content-between align-items-center flex-wrap">
+          <div class="d-flex flex-wrap">
+            <a href="#">Sitemap</a> <span class="text-muted">|</span>
+            <a href="#">Screen Reader</a> <span class="text-muted">|</span>
+            <a href="#" class="fw-bold">English</a> <span class="text-muted">|</span>
+            <a href="#">हिन्दी</a>
+          </div>
+          <div class="d-flex gap-3 flex-wrap">
+            <div class="font-size-ctrl">
+              <button onclick="changeFontSize(-1)">-A</button>
+              <button onclick="changeFontSize(0)">A</button>
+              <button onclick="changeFontSize(1)">+A</button>
+            </div>
+            <div class="theme-btns">
+              <span onclick="setTheme('dark')">🌑</span>
+              <span onclick="setTheme('light')">☀️</span>
+            </div>
+            <form class="d-flex" style="gap:5px;" onsubmit="return false;">
+              <input class="form-control form-control-sm" style="width:130px;" type="search" placeholder="Search...">
+              <button class="btn btn-sm btn-warning px-2 py-0">Go</button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <header class="site-header">
+      <div class="container-fluid px-3">
+        <div class="row align-items-center gy-3">
+
+          <!-- LEFT LOGOS -->
+          <div class="col-md-auto col-12 d-flex justify-content-center justify-content-md-start gap-3 hideonmobile">
+            <img src="https://btsc.bihar.gov.in/sites/default/files/inline-images/logo.png" class="header-logo"
+              alt="Rajasthan Logo">
+
+          </div>
+
+          <!-- CENTER TEXT -->
+          <div class="col header-title-center">
+            <div class="org-name-hi">राजस्थान तकनीकी सेवा आयोग</div>
+            <div class="org-name-en">Rajasthan Technical Service Commission</div>
+            <div class="org-address">
+              <i class="fa-solid fa-location-dot" style="color:#e67e22;"></i>
+              5, Jhalana Institutional Area, Jaipur - 302004
+            </div>
+            <div class="org-tagline">Government of Rajasthan | सरकार राजस्थान</div>
+          </div>
+
+          <!-- RIGHT LOGOS -->
+          <div class="col-md-auto col-12 d-flex justify-content-center justify-content-md-end gap-3 hideonmobile">
+
+            <img src="https://btsc.bihar.gov.in/sites/default/files/inline-images/digital-india_0.png"
+              class="header-logo small" alt="Digital India">
+
+            <img src="https://btsc.bihar.gov.in/sites/default/files/inline-images/indian-emblem_0.png"
+              class="header-logo small" alt="Make in India">
+
+          </div>
+
+        </div>
+      </div>
+    </header>
+  </div>
+
+
+
+  <button class="mobile-menu-toggle" id="mobileMenuToggle">
+    <i class="fa-solid fa-bars"></i> Menu
+  </button>
+
+
+  <div class="sidebar-overlay" id="sidebarOverlay"></div>
+  <div class="offcanvas-menu" id="offcanvasMenu">
+    <div class="offcanvas-header">
+      <span><i class="fa-solid fa-bars"></i> Main Menu</span>
+      <button class="close-btn" id="closeMenuBtn">&times;</button>
+    </div>
+    <ul class="offcanvas-nav">
+      <li class="active"><a href="#">Home</a></li>
+      <li><a href="#">About Us</a></li>
+      <li><a href="#">Recruitments</a></li>
+      <li><a href="#">Admit Card</a></li>
+      <li><a href="#">Score Card</a></li>
+      <li><a href="#">Results</a></li>
+      <li><a href="#">Syllabus</a></li>
+      <li><a href="#">Objection Portal</a></li>
+      <li><a href="#">Exam Calendar</a></li>
+      <li><a href="#">Answer Key</a></li>
+      <li><a href="#">Contact Us</a></li>
+    </ul>
+  </div>
+
+  <div class="container-fluid px-3 main-content-wrapper">
+    <div class="row g-3">
+
+      <div class="col-lg-2 col-md-3">
+        <div class="desktop-sidebar">
+          <div class="sidebar-nav-header"><i class="fa-solid fa-bars"></i> Main Menu</div>
+          <ul class="sidebar-nav">
+            <li class="active"><a href="#"><i class="fa-solid fa-house me-2"></i> Home</a></li>
+            <li><a href="#">About Us</a></li>
+            <li><a href="#">Recruitments</a></li>
+            <li><a href="#">Admit Card</a></li>
+            <li><a href="#">Score Card</a></li>
+            <li><a href="#">Results</a></li>
+            <li><a href="#">Syllabus</a></li>
+            <li><a href="#">Objection Portal</a></li>
+            <li><a href="#">Exam Calendar</a></li>
+            <li><a href="#">Answer Key</a></li>
+            <li><a href="#">Contact Us</a></li>
+          </ul>
+        </div>
+      </div>
+
+
+      <div class="col-lg-10 col-md-12 main-content-area">
+
+        <div class="ticker-bar">
+          <div class="ticker-label blink">📢 LATEST</div>
+          <marquee behavior="scroll" direction="left" scrollamount="4">
+            <a href="#">🔴 Recruitment for Instructor (Electrician/Wireman) 2025 - Apply Now</a>
+            <a href="#">🟢 Score Card Released for Junior Engineer Civil Posts</a>
+            <a href="#">🔴 Admit Card available for Technical Assistant Exam 2025</a>
+            <a href="#">🟡 Syllabus Published for Agriculture Inspector 2025</a>
+            <a href="#">🔴 Result Declared: Computer Instructor Recruitment 2024</a>
+          </marquee>
+        </div>
+
+        <div class="row g-3">
+          <div class="col-lg-8 col-md-12">
+            <div id="mainCarousel" class="carousel slide mb-4" data-bs-ride="carousel">
+              <div class="carousel-inner">
+                <div class="carousel-item active">
+                  <div class="slide-placeholder slide-1">
+                    <i class="fa-solid fa-building-columns"></i>
+                    <h3>RTSC Official Portal</h3>
+                    <p>Transparent & Merit-Based Recruitment</p>
+                  </div>
+                  <div class="carousel-caption-custom">
+                    <h5>Welcome to Rajasthan Technical Service Commission</h5>
+                  </div>
+                </div>
+                <div class="carousel-item">
+                  <div class="slide-placeholder slide-2">
+                    <i class="fa-solid fa-file-contract"></i>
+                    <h3>Recruitment 2025</h3>
+                    <p>New Vacancies for Instructors & Engineers</p>
+                  </div>
+                  <div class="carousel-caption-custom">
+                    <h5>Apply Online for Various Technical Posts</h5>
+                  </div>
+                </div>
+                <div class="carousel-item">
+                  <div class="slide-placeholder slide-3">
+                    <i class="fa-solid fa-laptop-code"></i>
+                    <h3>Digital Initiative</h3>
+                    <p>e-Admit Cards | Online Results</p>
+                  </div>
+                  <div class="carousel-caption-custom">
+                    <h5>Paperless & Transparent Process</h5>
+                  </div>
+                </div>
+              </div>
+              <button class="carousel-control-prev" type="button" data-bs-target="#mainCarousel"
+                data-bs-slide="prev"><span class="carousel-control-prev-icon"></span></button>
+              <button class="carousel-control-next" type="button" data-bs-target="#mainCarousel"
+                data-bs-slide="next"><span class="carousel-control-next-icon"></span></button>
+            </div>
+          </div>
+
+          <div class="col-lg-4 col-md-12">
+            <div class="sidebar-box">
+              <div class="whatsnew-header"><span><i class="fa-solid fa-newspaper"></i> What's New</span><a href="#">View
+                  All »</a></div>
+              <div class="sidebar-box-body">
+                <div class="notice-scroll-box" style="max-height: 360px;">
+                  <div class="notice-scroll-inner">
+                    <ul>
+                      <li><a href="#">📢 Advertisement for Instructor (Electrician/Wireman) 2025 <span
+                            class="badge-new">NEW</span></a></li>
+                      <li><a href="#">📢 Score Card Released for Junior Engineer Civil <span
+                            class="badge-live">LIVE</span></a></li>
+                      <li><a href="#">📢 Admit Card available for Technical Assistant Exam 2025 <span
+                            class="badge-live">LIVE</span></a></li>
+                      <li><a href="#">📢 Syllabus Published for Agriculture Inspector 2025</a></li>
+                      <li><a href="#">📢 Objection Portal Open for Answer Key (JE Mechanical)</a></li>
+                      <li><a href="#">📢 Interview Schedule for Senior Instructor Posts</a></li>
+                      <li><a href="#">📢 Final Merit List - Workshop Instructor (Machinist) 2024</a></li>
+                      <li><a href="#">📢 Document Verification Schedule - Computer Lab Assistant <span
+                            class="badge-new">NEW</span></a></li>
+                      <li><a href="#">📢 Corrigendum in Advt. No. RTSC/2024/08 (JE Civil)</a></li>
+                      <li><a href="#">📢 Notice for objection window - Answer Key</a></li>
+                      <li><a href="#">📢 Recruitment for Instructor (Welder) 2025</a></li>
+                      <li><a href="#">📢 Exam City Allotment for Technical Assistant <span
+                            class="badge-live">LIVE</span></a></li>
+                    </ul>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="row g-3 mb-4">
+          <div class="col-md-3 col-sm-6">
+            <div class="info-card"><i class="fa-solid fa-file-alt"></i>
+              <h5>Recruitment 2025</h5>
+              <p>View all active recruitment notifications</p><a href="#" class="btn-sm-custom">Apply Online →</a>
+            </div>
+          </div>
+          <div class="col-md-3 col-sm-6">
+            <div class="info-card"><i class="fa-solid fa-id-card"></i>
+              <h5>Admit Card</h5>
+              <p>Download hall tickets for upcoming exams</p><a href="#" class="btn-sm-custom">Download →</a>
+            </div>
+          </div>
+          <div class="col-md-3 col-sm-6">
+            <div class="info-card"><i class="fa-solid fa-chart-line"></i>
+              <h5>Results</h5>
+              <p>Check latest exam results & score cards</p><a href="#" class="btn-sm-custom">View Results →</a>
+            </div>
+          </div>
+          <div class="col-md-3 col-sm-6">
+            <div class="info-card"><i class="fa-solid fa-calendar-alt"></i>
+              <h5>Exam Calendar</h5>
+              <p>Upcoming exam dates & schedule</p><a href="#" class="btn-sm-custom">View Calendar →</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="section-card">
+          <div class="section-card-header"><span><i class="fa-solid fa-briefcase"></i> Active Recruitments 2025</span><a
+              href="#">All Recruitments »</a></div>
+          <div class="section-card-body">
+            <div class="table-responsive">
+              <table class="table table-bordered table-gov mb-0">
+                <thead>
+                  <tr>
+                    <th>#</th>
+                    <th>Post Name</th>
+                    <th>Vacancies</th>
+                    <th>Last Date</th>
+                    <th>Status</th>
+                    <th>Action</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>01</td>
+                    <td>Instructor (Electrician)</td>
+                    <td>248</td>
+                    <td>30 May 2025</td>
+                    <td><span class="status-active">Active</span></td>
+                    <td><a href="#" class="btn btn-sm btn-primary py-0 px-2">Apply</a></td>
+                  </tr>
+                  <tr>
+                    <td>02</td>
+                    <td>Junior Engineer (Civil)</td>
+                    <td>512</td>
+                    <td>15 Jun 2025</td>
+                    <td><span class="status-active">Active</span></td>
+                    <td><a href="#" class="btn btn-sm btn-primary py-0 px-2">Apply</a></td>
+                  </tr>
+                  <tr>
+                    <td>03</td>
+                    <td>Agriculture Inspector</td>
+                    <td>340</td>
+                    <td>01 Jun 2025</td>
+                    <td><span class="status-upcoming">Upcoming</span></td>
+                    <td><a href="#" class="btn btn-sm btn-secondary py-0 px-2">Notify</a></td>
+                  </tr>
+                  <tr>
+                    <td>04</td>
+                    <td>Instructor (Welder)</td>
+                    <td>90</td>
+                    <td>28 Apr 2025</td>
+                    <td><span class="status-active">Active</span></td>
+                    <td><a href="#" class="btn btn-sm btn-primary py-0 px-2">Apply</a></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <div class="section-card">
+          <div class="section-card-header"><span><i class="fa-solid fa-trophy"></i> Recent Results / Score
+              Cards</span><a href="#">View All »</a></div>
+          <div class="section-card-body">
+            <div class="table-responsive">
+              <table class="table table-bordered table-gov mb-0">
+                <thead>
+                  <tr>
+                    <th>Post Name</th>
+                    <th>Result Date</th>
+                    <th>Download</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>Junior Engineer (Civil) Score Card</td>
+                    <td>12 Apr 2025</td>
+                    <td><a href="#"><i class="fa-solid fa-download"></i> Download</a></td>
+                  </tr>
+                  <tr>
+                    <td>Computer Instructor Final Result 2024</td>
+                    <td>05 Apr 2025</td>
+                    <td><a href="#"><i class="fa-solid fa-download"></i> Download</a></td>
+                  </tr>
+                  <tr>
+                    <td>Workshop Instructor (Machinist) Merit List</td>
+                    <td>28 Mar 2025</td>
+                    <td><a href="#"><i class="fa-solid fa-download"></i> Download</a></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <div class="row g-3 mt-2">
+          <div class="col-lg-4 col-md-6">
+            <div class="bpsc-card chairman-card text-center"><img src="https://randomuser.me/api/portraits/men/32.jpg"
+                class="chairman-img">
+              <h5 class="mt-3">Shri Parmar Ravi Manubhai</h5>
+              <p class="designation">(Hon'ble Chairman)</p>
+              <p class="location">RTSC, Jaipur</p>
+            </div>
+          </div>
+          <div class="col-lg-4 col-md-6">
+            <div class="bpsc-card">
+              <div class="bpsc-header">Key Contacts <i class="fa-solid fa-envelope-open ms-auto"></i></div>
+              <div class="contact-item d-flex"><img src="https://randomuser.me/api/portraits/men/45.jpg"
+                  class="contact-img">
+                <div>
+                  <h6>Shri Satya Prakash Sharma, I.A.S.</h6><small>Secretary</small><br><small>📞
+                    0612-2215187</small><br><small>✉️ info@rtsc.raj.gov.in</small>
+                </div>
+              </div>
+              <hr>
+              <div class="contact-item d-flex"><img src="https://randomuser.me/api/portraits/men/50.jpg"
+                  class="contact-img">
+                <div>
+                  <h6>Enquiry Section</h6><small>📞 1800-180-6127</small><br><small>✉️ enquiry@rtsc.raj.gov.in</small>
+                </div>
+              </div>
+              <div class="text-end mt-2"><a href="#" class="view-all">View All</a></div>
+            </div>
+          </div>
+          <div class="col-lg-4 col-md-12">
+            <div class="bpsc-card">
+              <div class="bpsc-header">Application Video <i class="fa-solid fa-play ms-auto"></i></div>
+              <div class="ratio ratio-16x9"><iframe src="https://www.youtube.com/embed/ysz5S6PUM-U"
+                  allowfullscreen></iframe></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="row g-3 mt-2">
+          <div class="col-lg-4">
+            <div class="sidebar-box">
+              <div class="sidebar-box-title"><i class="fa-solid fa-star"></i> Quick Links</div>
+              <div class="sidebar-box-body">
+                <div class="quick-links-grid">
+                  <div class="quick-link-item"><i class="fa-solid fa-briefcase"></i><span>Recruitment</span></div>
+                  <div class="quick-link-item"><i class="fa-solid fa-id-card"></i><span>Admit Card</span></div>
+                  <div class="quick-link-item"><i class="fa-solid fa-star"></i><span>Score Card</span></div>
+                  <div class="quick-link-item"><i class="fa-solid fa-trophy"></i><span>Results</span></div>
+                  <div class="quick-link-item"><i class="fa-solid fa-book-open"></i><span>Syllabus</span></div>
+                  <div class="quick-link-item"><i class="fa-solid fa-triangle-exclamation"></i><span>Objection</span>
+                  </div>
+                  <div class="quick-link-item"><i class="fa-solid fa-calendar-alt"></i><span>Calendar</span></div>
+                  <div class="quick-link-item"><i class="fa-solid fa-download"></i><span>Downloads</span></div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="col-lg-4">
+            <div class="sidebar-box">
+              <div class="sidebar-box-title"><i class="fa-solid fa-folder-open"></i> Downloads</div>
+              <div class="sidebar-box-body">
+                <ul>
+                  <li><a href="#">📄 RTSC Recruitment Brochure 2025</a></li>
+                  <li><a href="#">📄 Annual Calendar 2025-26 (PDF)</a></li>
+                  <li><a href="#">📄 RTI & Proactive Disclosure</a></li>
+                  <li><a href="#">📄 Application Form</a></li>
+                </ul>
+              </div>
+            </div>
+          </div>
+          <div class="col-lg-4">
+            <div class="sidebar-box">
+              <div class="sidebar-box-title"><i class="fa-solid fa-bullhorn"></i> Notice Board</div>
+              <div class="sidebar-box-body">
+                <div class="notice-scroll-box" style="max-height:300px;">
+                  <div class="notice-scroll-inner">
+                    <ul>
+                      <li><a href="#">📢 Recruitment for Instructor (Electrician) 2025 <span
+                            class="badge-live blink">NEW</span></a></li>
+                      <li><a href="#">📢 Score Card: Junior Engineer Civil <span class="badge-live">LIVE</span></a></li>
+                      <li><a href="#">📢 Admit Card for Technical Assistant Exam <span
+                            class="badge-live">LIVE</span></a></li>
+                      <li><a href="#">📢 Syllabus for Agriculture Inspector 2025</a></li>
+                      <li><a href="#">📢 Objection Portal - Answer Key (JE Mech)</a></li>
+                      <li><a href="#">📢 Interview Schedule - Sr. Instructor Posts</a></li>
+                      <li><a href="#">📢 Merit List: Computer Lab Assistant</a></li>
+                      <li><a href="#">📢 Document Verification Schedule <span class="badge-new">NEW</span></a></li>
+                    </ul>
+                  </div>
+                </div>
+                <div style="padding:6px 12px;border-top:1px solid #d0d8e8;text-align:right;"><a href="#"
+                    style="font-size:11px;">View All »</a></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="row g-3 mt-2">
+          <div class="col-lg-12">
+            <div class="useful-links-card">
+              <h5 class="text-center mb-4">Useful Links</h5>
+              <div class="links-wrapper">
+                <div class="link-item"><img
+                    src="https://bpsc.bihar.gov.in/wp-content/uploads/2025/03/digilocker-150x150.jpg">
+                  <p>DigiLocker</p>
+                </div>
+                <div class="link-item"><img
+                    src="https://bpsc.bihar.gov.in/wp-content/uploads/2025/03/upsc-icon-150x150.jpg">
+                  <p>UPSC</p>
+                </div>
+                <div class="link-item"><img src="https://bpsc.bihar.gov.in/wp-content/uploads/2025/04/bihar-govt-1.png">
+                  <p>Bihar Govt</p>
+                </div>
+                <div class="link-item"><img
+                    src="https://upload.wikimedia.org/wikipedia/commons/5/55/Emblem_of_India.svg">
+                  <p>Gov India</p>
+                </div>
+                <div class="link-item"><img
+                    src="https://bpsc.bihar.gov.in/wp-content/uploads/2025/01/QT3Rx6On_400x400-150x150.png">
+                  <p>RTPS Bihar</p>
+                </div>
+                <div class="link-item"><img
+                    src="https://bpsc.bihar.gov.in/wp-content/uploads/2025/03/nic-logo-150x150.png">
+                  <p>NIC</p>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="col-lg-12">
+            <div class="stats-bar">
+              <div class="container-fluid">
+                <div class="row text-center">
+                  <div class="col-md-3 col-6 stat-item">
+                    <div class="stat-num" id="cnt1">0</div>
+                    <div class="stat-label">Total Vacancies 2025</div>
+                  </div>
+                  <div class="col-md-3 col-6 stat-item">
+                    <div class="stat-num" id="cnt2">0</div>
+                    <div class="stat-label">Active Recruitments</div>
+                  </div>
+                  <div class="col-md-3 col-6 stat-item">
+                    <div class="stat-num" id="cnt3">0</div>
+                    <div class="stat-label">Results Declared</div>
+                  </div>
+                  <div class="col-md-3 col-6 stat-item">
+                    <div class="stat-num" id="cnt4">0</div>
+                    <div class="stat-label">Total Visitors</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <div class="pre-footer">
+    <div class="container-fluid px-3">
+      <div class="row gy-4">
+        <div class="col-md-3 col-sm-6">
+          <h6><i class="fa-solid fa-building"></i> About RTSC</h6>
+          <p style="font-size:12px;">Rajasthan Technical Service Commission conducts recruitment for technical posts
+            with fairness & transparency.</p>
+        </div>
+        <div class="col-md-3 col-sm-6">
+          <h6>Quick Menu</h6>
+          <ul>
+            <li><a href="#">Home</a></li>
+            <li><a href="#">Recruitments</a></li>
+            <li><a href="#">Admit Card</a></li>
+            <li><a href="#">Results</a></li>
+          </ul>
+        </div>
+        <div class="col-md-3 col-sm-6">
+          <h6>Policies</h6>
+          <ul>
+            <li><a href="#">Privacy Policy</a></li>
+            <li><a href="#">Disclaimer</a></li>
+            <li><a href="#">Accessibility</a></li>
+            <li><a href="#">RTI</a></li>
+          </ul>
+        </div>
+        <div class="col-md-3 col-sm-6">
+          <h6>Contact</h6>
+          <p>5, Jhalana Institutional Area, Jaipur<br>1800-180-6127<br>rtsc-raj@gov.in</p>
+        </div>
+      </div>
+    </div>
+  </div>
+  <!-- Scroll to Top Button -->
+  <button id="scrollTopBtn">
+    <i class="fa-solid fa-arrow-up"></i>
+  </button>
+  <footer class="site-footer">
+    <div class="container-fluid px-3">
+      <div class="d-flex justify-content-between flex-wrap gap-2"><span><i class="fa-solid fa-eye"></i> Total Visitors:
+          18,47,293</span><span>Last Updated: 15-04-2026</span><span>Designed by Perfect Technology</span></div>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+    let baseSize = 16;
+    function changeFontSize(dir) { if (dir === 0) baseSize = 16; else baseSize = Math.min(20, Math.max(12, baseSize + dir)); document.body.style.fontSize = baseSize + 'px'; }
+    function setTheme(t) { document.body.style.filter = t === 'dark' ? 'invert(1) hue-rotate(180deg)' : ''; }
+
+    const counters = [{ id: 'cnt1', target: 482, suffix: '+' }, { id: 'cnt2', target: 12, suffix: '' }, { id: 'cnt3', target: 48, suffix: '' }, { id: 'cnt4', target: 184293, suffix: '' }, { id: 'cnt5', target: 1847293, suffix: '' }];
+    counters.forEach(c => { let el = document.getElementById(c.id); if (el) { let curr = 0, inc = Math.ceil(c.target / 60); let timer = setInterval(() => { curr = Math.min(curr + inc, c.target); el.textContent = curr.toLocaleString('en-IN') + c.suffix; if (curr >= c.target) clearInterval(timer); }, 30); } });
+
+    const mobileMenuToggle = document.getElementById('mobileMenuToggle');
+    const offcanvasMenu = document.getElementById('offcanvasMenu');
+    const sidebarOverlay = document.getElementById('sidebarOverlay');
+    const closeMenuBtn = document.getElementById('closeMenuBtn');
+
+    function openMenu() { offcanvasMenu.classList.add('open'); sidebarOverlay.classList.add('active'); document.body.style.overflow = 'hidden'; }
+    function closeMenu() { offcanvasMenu.classList.remove('open'); sidebarOverlay.classList.remove('active'); document.body.style.overflow = ''; }
+
+    if (mobileMenuToggle) mobileMenuToggle.addEventListener('click', openMenu);
+    if (closeMenuBtn) closeMenuBtn.addEventListener('click', closeMenu);
+    if (sidebarOverlay) sidebarOverlay.addEventListener('click', closeMenu);
+    window.addEventListener('resize', function () { if (window.innerWidth > 991) closeMenu(); });
+
+    const scrollTopBtn = document.getElementById("scrollTopBtn");
+
+    window.onscroll = function () {
+      if (document.body.scrollTop > 200 || document.documentElement.scrollTop > 200) {
+        scrollTopBtn.style.display = "block";
+      } else {
+        scrollTopBtn.style.display = "none";
+      }
+    };
+
+    scrollTopBtn.addEventListener("click", function () {
+      window.scrollTo({
+        top: 0,
+        behavior: "smooth"
+      });
+    });
+  </script>
+
+
+</body>
+
+</html>
